@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>working product link</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:-apple-system,"SF Pro Rounded","Segoe UI",sans-serif;
+    background:#0d0d0f; color:#e8e8ea; min-height:100vh;
+  }
+  header {
+    position:sticky; top:0; z-index:10;
+    background:rgba(13,13,15,.85); backdrop-filter:blur(12px);
+    border-bottom:1px solid #232327;
+    padding:18px 24px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+  }
+  h1 { font-size:20px; font-weight:800; letter-spacing:-.02em; }
+  h1 .dot { color:#4ade80; }
+  header p { font-size:13px; color:#8b8b93; }
+  main { max-width:720px; margin:0 auto; padding:28px 20px 80px; }
+  .app {
+    display:flex; align-items:center; gap:18px;
+    padding:20px; margin-bottom:14px;
+    background:#161619; border:1px solid #26262b; border-radius:18px;
+    transition:border-color .15s, transform .15s;
+  }
+  .app:hover { border-color:#3d3d45; transform:translateY(-1px); }
+  .app img {
+    width:64px; height:64px; border-radius:16px; flex-shrink:0;
+    background:#222;
+  }
+  .info { flex:1; min-width:0; }
+  .info h2 { font-size:17px; font-weight:700; }
+  .info .by { font-size:13px; color:#8b8b93; margin-top:2px; }
+  .info .desc { font-size:13px; color:#b5b5bd; margin-top:6px; line-height:1.4; }
+  .dl {
+    flex-shrink:0; text-decoration:none;
+    background:#4ade80; color:#0d0d0f;
+    font-size:13px; font-weight:700;
+    padding:10px 16px; border-radius:12px;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    transition:background .15s;
+  }
+  .dl:hover { background:#6ef0a0; }
+  .dl small { font-weight:500; font-size:10px; opacity:.7; }
+  .dl.link { background:#7cc4ff; }
+  .dl.link:hover { background:#a3d5ff; }
+  .tile {
+    width:64px; height:64px; border-radius:16px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; font-weight:800; color:#fff;
+  }
+  footer { text-align:center; padding:40px 20px; font-size:12px; color:#55555c; }
+  footer a { color:#7cc4ff; text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>working product link<span class="dot">.</span></h1>
+  <p>side apps that actually ship — scroll, click, download</p>
+</header>
+<main id="list"></main>
+<footer>want your app here? send a working product link to <a href="mailto:workingproductlink@gmail.com">workingproductlink@gmail.com</a></footer>
+
+<script>
+// add apps here — drop files in downloads/, icons in icons/
+// file: download card   |   url: link card
+const APPS = [
+  {
+    name: "Holiday Party HQ",
+    by: "ad",
+    desc: "A cozy animated holiday scene — dancers, disco ball, fireplace, snow.",
+    icon: "icons/holiday-party.png",
+    file: "https://github.com/anya-decarlo/working-product-link/releases/download/v1/HolidayPartyHQ.dmg",
+    size: "1.7 MB",
+  },
+  {
+    name: "Rally",
+    by: "ad",
+    desc: "",
+    icon: "icons/rally.png",
+    file: "https://github.com/anya-decarlo/working-product-link/releases/download/v1/Rally.dmg",
+    size: "197 MB",
+  },
+  {
+    name: "matchlight",
+    by: "matchlightai.com",
+    desc: "Your job hunt, triaged and ranked — jobs scored with evidence, not vibes.",
+    icon: "icons/matchlight.png",
+    url: "https://matchlightai.com",
+  },
+  {
+    name: "Twice Told",
+    by: "Ravi Sundar",
+    desc: "Free classic stories, picked for the time you have — no sign-up, no ads, works offline.",
+    icon: "icons/twice-told.png",
+    url: "https://twice-told.rajivsundar.workers.dev/welcome",
+  },
+  {
+    name: "WaterWatch DMV",
+    desc: "Real-time water quality at kayak launches, beaches, and swim areas across the DC Metro area.",
+    color: "#0ea5e9",
+    url: "https://water-voice-dmv.lovable.app",
+  },
+];
+
+const TILE_COLORS = ["#6366f1","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"];
+
+const list = document.getElementById("list");
+APPS.forEach((a, i) => {
+  const el = document.createElement("div");
+  el.className = "app";
+
+  const art = a.icon
+    ? `<img src="${a.icon}" alt="" onerror="this.outerHTML=tile(${i})">`
+    : tile(i);
+
+  const btn = a.file
+    ? `<a class="dl" href="${a.file}"><span>⬇ .${a.file.split(".").pop()}</span><small class="sz">${a.size || ""}</small></a>`
+    : `<a class="dl link" href="${a.url}" target="_blank" rel="noopener"><span>↗ visit</span></a>`;
+
+  el.innerHTML = `${art}
+    <div class="info">
+      <h2>${a.name}</h2>
+      ${a.by ? `<div class="by">by ${a.by}</div>` : ""}
+      ${a.desc ? `<div class="desc">${a.desc}</div>` : ""}
+    </div>
+    ${btn}`;
+  list.appendChild(el);
+
+  if (a.file && !a.size) fetch(a.file, { method: "HEAD" }).then(r => {
+    const n = +r.headers.get("content-length");
+    if (n) el.querySelector(".sz").textContent =
+      n > 1048576 ? `${(n/1048576).toFixed(1)} MB` : `${(n/1024).toFixed(0)} KB`;
+  }).catch(() => {});
+});
+
+function tile(i) {
+  const a = APPS[i];
+  return `<div class="tile" style="background:${a.color || TILE_COLORS[i % TILE_COLORS.length]}">${a.name[0].toUpperCase()}</div>`;
+}
+</script>
+</body>
+</html>
