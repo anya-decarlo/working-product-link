@@ -57,7 +57,7 @@ export function renderConsistency(data){
 
 export async function loadConsistency(profileId,fetcher=fetch){
   let response;
-  try{response=await fetcher('api/consistency?id='+encodeURIComponent(profileId),{headers:{Accept:'application/json'}});
+  try{response=await fetcher('api/consistency/'+encodeURIComponent(profileId)+'.json',{headers:{Accept:'application/json'}});
     if(response.ok){const data=await response.json();if(data?.schema_version===1&&Object.hasOwn(data,'person'))return data;}
   }catch{/* Static deployments do not expose the API. */}
   response=await fetcher('consistency.json',{headers:{Accept:'application/json'}});

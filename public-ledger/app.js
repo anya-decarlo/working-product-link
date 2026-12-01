@@ -759,7 +759,7 @@ function featuredMoney(s,p){
 async function fillFeatured(){
   for(const el of document.querySelectorAll('.hc-live[data-live]')){
     const s=byId[el.dataset.live];let p=false;
-    try{const r=await fetch('api/profile?id='+encodeURIComponent(s.id),{cache:'no-store'});if(r.ok)p=await r.json();}catch{}
+    try{const r=await fetch('api/profile/'+encodeURIComponent(s.id)+'.json',{cache:'no-store'});if(r.ok)p=await r.json();}catch{}
     if(el.isConnected)el.innerHTML=featuredMoney(s,p&&p.sections?p:false);
   }
 }
@@ -2275,7 +2275,7 @@ function bindTrackers(pane){
     if(b.dataset.trackerOpen)sec.scrollIntoView({behavior:'smooth',block:'start'});});
 }
 let superPacCache=null;
-const loadSuperPacs=()=>superPacCache||(superPacCache=fetch('api/superpacs',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)superPacCache=null;return d;}));
+const loadSuperPacs=()=>superPacCache||(superPacCache=fetch('api/superpacs.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)superPacCache=null;return d;}));
 function paneUnbought(s,pane){
   const inputs=unboughtInputs(s);
   // The money map here: the pie of where the itemized gifts come from goes under its numbers (filled once the refresh's
@@ -2808,7 +2808,7 @@ async function renderSuperPacs(){
   app.innerHTML=`<section class="section"><div class="kicker">Outside money</div><h1>Super PACs</h1>
     <p class="intro">Every super PAC that has reported spending for or against a federal candidate this cycle, from the FEC's own totals of independent expenditures.</p><div id="sp-midterms"></div><div id="sp-body"><p class="small muted">Loading…</p></div></section>`;
   renderMidtermTrackers();
-  let d=null;try{const r=await fetch('api/superpacs',{cache:'no-store'});d=r.ok?await r.json():null;}catch{}
+  let d=null;try{const r=await fetch('api/superpacs.json',{cache:'no-store'});d=r.ok?await r.json():null;}catch{}
   if(location.hash.slice(1).split('-')[0]!=='superpacs')return;
   const body=$('#sp-body');
   if(!d){body.innerHTML='<div class="note">The update service is offline, so the super PAC records can\'t be loaded right now.</div>';return;}
@@ -2935,7 +2935,7 @@ const BASIC_GRADE={match:'No reviewed record of their votes and statements on th
 function basicReport(s,links){return sixTiles(s,links);}
 // Campaign and outside-money totals for everyone, loaded once (/api/cards) and reused by the cards and profiles.
 let cardsData=null,cardsTime=0;
-function loadCards(){if(!cardsData||Date.now()-cardsTime>60000){cardsTime=Date.now();cardsData=fetch('api/cards',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>d?.people||null).catch(()=>null);}return cardsData;}
+function loadCards(){if(!cardsData||Date.now()-cardsTime>60000){cardsTime=Date.now();cardsData=fetch('api/cards.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>d?.people||null).catch(()=>null);}return cardsData;}
 // c: this person's totals, undefined while loading, or null when the refresh is unreachable.
 function basicMoney(s,c,{mini:withMini=true}={}){
   const wait=c===undefined?'Loading…':c===null?'Refresh unavailable':'Waiting for the FEC refresh',k=c?.campaign,o=c?.outside;
@@ -4108,7 +4108,7 @@ function billsBlock(bills){
 // Fills each bill's lobbying line from the daily refresh (/api/bills), or says the update service isn't running.
 async function mountBillLobbying(host){
   const els=[...host.querySelectorAll('[data-lob]')];if(!els.length)return;
-  let lob=null,co=null;try{const r=await fetch('api/bills',{cache:'no-cache'});if(r.ok){const d=await r.json();lob=d.lobbying||{};co=d.coalitions||null;}}catch{}
+  let lob=null,co=null;try{const r=await fetch('api/bills.json',{cache:'no-cache'});if(r.ok){const d=await r.json();lob=d.lobbying||{};co=d.coalitions||null;}}catch{}
   const yrs=id=>{const c=Number(id.split('-')[0]),y=1787+2*c;return `${y}–${String(y+1).slice(2)}`;};
   for(const el of els){const x=lob?.[el.dataset.lob],id=el.dataset.lob;
     el.innerHTML=!lob?'<span class="muted">Lobbying counts need the update service running.</span>':!x?'<span class="muted">Lobbying: not checked yet.</span>'

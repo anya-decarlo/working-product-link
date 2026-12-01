@@ -36,6 +36,8 @@
   .info { flex:1; min-width:0; }
   .info h2 { font-size:17px; font-weight:700; }
   .info .by { font-size:13px; color:#8b8b93; margin-top:2px; }
+  .info .by a { color:#8b8b93; text-decoration:none; }
+  .info .by a:hover { color:#b5b5bd; text-decoration:underline; }
   .info .desc { font-size:13px; color:#b5b5bd; margin-top:6px; line-height:1.4; }
   .dl {
     flex-shrink:0; text-decoration:none;
@@ -103,7 +105,7 @@ const APPS = [
   },
   {
     name: "Public Ledger",
-    by: "Makster04",
+    by: '<a href="https://github.com/Makster04" target="_blank" rel="noopener">Makster04 (Mak Trnka)</a>, <a href="https://github.com/claude" target="_blank" rel="noopener">claude</a>, <a href="https://github.com/walkerofdubai" target="_blank" rel="noopener">walkerofdubai</a>, <a href="https://github.com/SeaMakster04" target="_blank" rel="noopener">SeaMakster04</a>',
     desc: "Follow the money. Check the record. Find your alignment — six scores on every member of Congress.",
     icon: "icons/public-ledger.png",
     url: "public-ledger/",

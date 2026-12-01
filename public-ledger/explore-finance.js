@@ -119,7 +119,7 @@ let officialCache=null,officialTime=0;
 export function officialData(model={}){
   if(model.financeSnapshot)return Promise.resolve(model.financeSnapshot);
   if(model.loadFinanceData)return Promise.resolve().then(()=>model.loadFinanceData());
-  if(!officialCache||Date.now()-officialTime>60000){officialTime=Date.now();officialCache=fetch('api/finance-overview',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Official snapshot unavailable');return r.json();}).catch(error=>{officialCache=null;throw error;});}
+  if(!officialCache||Date.now()-officialTime>60000){officialTime=Date.now();officialCache=fetch('api/finance-overview.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Official snapshot unavailable');return r.json();}).catch(error=>{officialCache=null;throw error;});}
   return officialCache;
 }
 const alive=(host,token,hash)=>host.isConnected&&host.__financeToken===token&&location.hash===hash;

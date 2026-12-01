@@ -246,7 +246,7 @@ const part=p=>typeof p==='string'?esc(p):p.grade?`<b class="gr-${esc(p.grade)}">
 const tagHTML=x=>`<span class="tk-tag tk-${esc(x.kind)}"><span aria-hidden="true">${KIND[x.kind]?.[0]||''}</span>${esc(x.tag)}</span>`;
 // The refresh's newest records, shared by the strip, the cards and the page; each draws again when they arrive.
 const latest={live:null,group:''},onLive=new Set();
-const fetchTicker=()=>fetch('api/ticker').then(r=>r.ok?r.json():null);
+const fetchTicker=()=>fetch('api/ticker.json').then(r=>r.ok?r.json():null);
 const gotLive=j=>{if(!j)return;latest.live=j;for(const f of onLive)f();};
 const sideOf=p=>p?.party==='D'?'d':p?.party==='R'?'r':'i';
 // "D-NY": party and state, from the profiles and directories.
